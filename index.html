@@ -90,7 +90,7 @@
   }
   .legend-dot { width: 12px; height: 12px; border-radius: 50%; }
   .legend-dot.red  { background: #C61D23; }
-  .legend-dot.blue { background: #1a6eb5; }
+  .legend-dot.white { background: #e8e8e8; }
   .legend-dot.gk { background: #d9b100; border-radius: 2px; }
   .legend-dot.coach { background: #8d939c; }
   .legend-dot.green { background: #ff8c1a; }
@@ -177,7 +177,7 @@
 </div>
 
 <div class="legend">
-  <div class="legend-item"><div class="legend-dot blue"></div>Blue — Attacking</div>
+  <div class="legend-item"><div class="legend-dot white"></div>White — Attacking</div>
   <div class="legend-item"><div class="legend-dot red"></div>Red — Defending (attacks on turnover)</div>
   <div class="legend-item"><div class="legend-dot coach"></div>Grey — coach with the balls</div>
 </div>
@@ -1063,7 +1063,7 @@ function peopleItems(items, shadows){
 // ╚══════════════════════════════════════════════════════════════════╝
 // Three 14 × 18 m boxes side by side, 2.5 m apart, each with a 3.6 m endzone at both ends and a mini
 // goal angled across every corner. Left box: 3v3 (waiting its turn). Middle box: 2v2, played first.
-// Right box: 3v3, played second. Blue attack the bottom endzone, Red the top one (on a turnover).
+// Right box: 3v3, played second. White attack the bottom endzone, Red the top one (on a turnover).
 // To score, a player gets into the endzone with the ball first, then shoots into one of its corner goals.
 // Board coordinates are world metres [x, z]: x across (+ = screen right), z up the boxes (+ = top).
 const BW = 14, BLN = 18, HW = BW/2, HL = BLN/2, EZ = 3.6, GAP = 2.5, CX = [-(BW+GAP), 0, BW+GAP];
@@ -1084,8 +1084,8 @@ const CAM_AIR = { pos:[0,46,-21], look:[0,0,1.2], f:345, cy:200 };
 const CAM_BOX = { y:22, back:17, f:322, cy:178 };
 const cam = lookCam(CAM_AIR);
 
-// Actors: 0–2 Blue 1–3, 3–5 Red 1–3 waiting in the left box · 6–7 Blue 1–2, 8–9 Red 1–2 in the middle
-// box (2v2) · 10–12 Blue 1–3, 13–15 Red 1–3 in the right box (3v3) · 16 the coach with the balls.
+// Actors: 0–2 White 1–3, 3–5 Red 1–3 waiting in the left box · 6–7 White 1–2, 8–9 Red 1–2 in the middle
+// box (2v2) · 10–12 White 1–3, 13–15 Red 1–3 in the right box (3v3) · 16 the coach with the balls.
 // holder: who has the ball at the end of the phase (a change of holder is a pass). Every defender
 // starts goal side of the player they mark.
 const COACH_I = 16;
@@ -1106,46 +1106,46 @@ const R1 = [
 S({ label:"Starting Shape", air:true, box:1, holder:16, status:'Middle box · 2 v 2',
   desc:"Attackers: disguise the game, feint, commit, explode. Defenders: bend knees, show one side, be aggressive in the tackle." }),
 
-S({ label:"Coach Plays In", box:1, holder:6, inStride:true, onMove:L(1,-1.5,9.85), via:{ 6:L(1,-4.4,2.7) }, status:'Blue on the ball',
-  desc:"The coach plays it in. Blue 1 checks away from Red 1, then comes short to get free; Red 1 goes with them, staying goal side." },
+S({ label:"Coach Plays In", box:1, holder:6, inStride:true, onMove:L(1,-1.5,9.85), via:{ 6:L(1,-4.4,2.7) }, status:'White on the ball',
+  desc:"The coach plays it in. White 1 checks away from Red 1, then comes short to get free; Red 1 goes with them, staying goal side." },
   { 6:L(1,-3.6,5.4), 8:L(1,-3.2,2.5), 16:L(1,-1.5,9.6) }),
 
-S({ label:"Attacking Options", box:1, holder:7, onMove:L(1,-3.4,4.2), go:{ 8:0 }, status:'Blue · 1-2 wall pass',
-  desc:"Blue 1 plays a wall pass off Blue 2. Red 1 gets tight to the ball and is caught out. The other option is to dribble 1v1." },
+S({ label:"Attacking Options", box:1, holder:7, onMove:L(1,-3.4,4.2), go:{ 8:0 }, status:'White · 1-2 wall pass',
+  desc:"White 1 plays a wall pass off White 2. Red 1 gets tight to the ball and is caught out. The other option is to dribble 1v1." },
   { 6:L(1,-3.9,.8), 8:L(1,-2.7,3.4), 7:L(1,3.4,-.2), 9:L(1,2.9,-2.4) }),
 
-S({ label:"Wall Pass Back", box:1, holder:6, inStride:true, firstTime:true, status:'Blue · in behind',
-  desc:"Blue 2 returns it first time into the space in front of Blue 1, down the outside of Red 1. Red 1 turns and chases." },
+S({ label:"Wall Pass Back", box:1, holder:6, inStride:true, firstTime:true, status:'White · in behind',
+  desc:"White 2 returns it first time into the space in front of White 1, down the outside of Red 1. Red 1 turns and chases." },
   { 6:L(1,-3.4,-2.6), 8:L(1,-2.6,0), 9:L(1,2.0,-3.0) }),
 
-S({ label:"Arrive in Endzone", box:1, holder:6, dribble:true, touches:1, status:'Blue · into the endzone',
-  desc:"Blue 1 dribbles into the endzone. Players must be inside the endzone before they can shoot. Blue 2 follows in support." },
+S({ label:"Arrive in Endzone", box:1, holder:6, dribble:true, touches:1, status:'White · into the endzone',
+  desc:"White 1 dribbles into the endzone. Players must be inside the endzone before they can shoot. White 2 follows in support." },
   { 6:L(1,-3.0,-6.4), 8:L(1,-2.3,-4.6), 9:L(1,.2,-5.2), 7:L(1,1.6,-3.6) }),
 
-S({ label:"Score in Endzone", box:1, holder:6, onMove:L(1,-3.4,-7.1), shot:onLine(g1,-.4), status:'Blue score!',
-  desc:"Blue 1 is inside the endzone, so the shot is on. Goal!" },
+S({ label:"Score in Endzone", box:1, holder:6, onMove:L(1,-3.4,-7.1), shot:onLine(g1,-.4), status:'White score!',
+  desc:"White 1 is inside the endzone, so the shot is on. Goal!" },
   { 6:L(1,-3.7,-7.5), 8:L(1,-2.6,-6.0), 9:L(1,-1.0,-6.2) })
 ];
 
 cur = START.slice(); cur[COACH_I] = COACH_HOME[2];
 const R2 = [
 S({ label:"Starting Shape", air:true, restart:true, netBall:true, hold:2.6, box:2, holder:16, status:'Right box · 3 v 3',
-  desc:"Blue attacker lines up 1v1 against the Red defender on the outside. 3v3 starting positions." }),
+  desc:"White attacker lines up 1v1 against the Red defender on the outside. 3v3 starting positions." }),
 
-S({ label:"Coach Plays In", box:2, holder:10, inStride:true, onMove:L(2,-1.5,9.85), via:{ 10:L(2,-5.4,2.6) }, status:'Blue on the ball',
-  desc:"The coach plays it in. Blue 1 checks away and comes short to get free; Red 1 goes with them, goal side and inside, showing Blue 1 the outside." },
+S({ label:"Coach Plays In", box:2, holder:10, inStride:true, onMove:L(2,-1.5,9.85), via:{ 10:L(2,-5.4,2.6) }, status:'White on the ball',
+  desc:"The coach plays it in. White 1 checks away and comes short to get free; Red 1 goes with them, goal side and inside, showing White 1 the outside." },
   { 10:L(2,-4.8,5.0), 13:L(2,-3.8,2.6), 16:L(2,-1.5,9.6), 11:L(2,-1.1,1.5) }),
 
-S({ label:"Drive at Red 1", box:2, holder:10, dribble:true, touches:1, go:{ 13:.25 }, status:'Blue · 1 v 1',
-  desc:"Blue 1 drives straight at Red 1 to commit them, and Red 1 steps up to the ball." },
+S({ label:"Drive at Red 1", box:2, holder:10, dribble:true, touches:1, go:{ 13:.25 }, status:'White · 1 v 1',
+  desc:"White 1 drives straight at Red 1 to commit them, and Red 1 steps up to the ball." },
   { 10:L(2,-4.3,3.9), 13:L(2,-3.9,2.9), 14:L(2,-1.6,-1.6) }),
 
-S({ label:"Drive Outside", box:2, holder:10, dribble:true, hold:1.15, go:{ 13:.35, 14:0 }, status:'Blue · 1 v 1',
-  desc:"Blue 1 beats Red 1 on the outside. Red 2 is the nearest Red, so Red 2 comes across to cover." },
+S({ label:"Drive Outside", box:2, holder:10, dribble:true, hold:1.15, go:{ 13:.35, 14:0 }, status:'White · 1 v 1',
+  desc:"White 1 beats Red 1 on the outside. Red 2 is the nearest Red, so Red 2 comes across to cover." },
   { 10:L(2,-6.0,1.5), 13:L(2,-3.7,.9), 11:L(2,-1.5,-.3), 14:L(2,-4.3,-1.5), 15:L(2,.9,.2) }),
 
 S({ label:"Red 2 Wins It", box:2, holder:14, onMove:L(2,-6.0,.8), intercept:true, status:'Red 2 wins it!',
-  desc:"Blue 1 tries to push the ball past Red 2. Red 2 steps in and wins it." },
+  desc:"White 1 tries to push the ball past Red 2. Red 2 steps in and wins it." },
   { 10:L(2,-6.1,-.1), 14:L(2,-5.3,-.9), 13:L(2,-3.6,1.5), 11:L(2,-1.7,-.6) }),
 
 S({ label:"Forward to Red 1", box:2, holder:13, inStride:true, splitP:true, onMove:L(2,-4.7,-.4), go:{ 13:0, 10:.45, 11:.2, 12:.3 }, roles:ROLES_T, status:'Red on the ball · turnover',
@@ -1153,7 +1153,7 @@ S({ label:"Forward to Red 1", box:2, holder:13, inStride:true, splitP:true, onMo
   { 13:L(2,-3.1,4.7), 14:L(2,-4.2,.2), 11:L(2,-1.6,1.6), 10:L(2,-5.6,.8), 12:L(2,1.0,4.6) }),
 
 S({ label:"Transition", box:2, holder:13, dribble:true, touches:1, hold:.75, go:{ 10:0, 11:0, 12:0 }, roles:ROLES_T, status:'Red on the ball · turnover',
-  desc:"Red 1 drives into the top endzone. Blue 2 chases from behind and Blue 3 comes across. Reds 2 and 3 push up in support." },
+  desc:"Red 1 drives into the top endzone. White 2 chases from behind and White 3 comes across. Reds 2 and 3 push up in support." },
   { 13:L(2,-3.0,6.5), 11:L(2,-2.0,4.3), 12:L(2,-.9,5.8), 10:L(2,-5.0,2.4), 14:L(2,-3.2,1.6), 15:L(2,3.0,2.2) }),
 
 S({ label:"Shoot & Score", box:2, holder:13, onMove:L(2,-3.4,7.0), shot:onLine(g2,.4), roles:ROLES_T, status:'Red score!',
@@ -1164,7 +1164,7 @@ R1.forEach(q=>{ q.roles = q.roles || ROLES; }); R2.forEach(q=>{ q.roles = q.role
 const PH = [...R1, ...R2];
 
 // Game-share pace: first time where the angle allows; runs carry on; quick passes.
-const DRILL = { teams:[...Array(3).fill('blue'), ...Array(3).fill('red'), 'blue','blue','red','red', ...Array(3).fill('blue'), ...Array(3).fill('red'), '#8d939c'],
+const DRILL = { teams:[...Array(3).fill('white'), ...Array(3).fill('red'), 'white','white','red','red', ...Array(3).fill('white'), ...Array(3).fill('red'), '#8d939c'],
                 roles:ROLES.slice(),
                 oneTouch:true, flow:true, setUp:true, chain:true, rollOn:true, ballK:1.3,
                 centre: idx=>[CX[PH[idx].box], 0] };
@@ -1250,7 +1250,7 @@ function goalItems(items){
 // Status line, box highlight
 function setBoard(idx){
   const ph=PH[idx], sl=$id('scoreLbl'); sl.textContent=ph.status;
-  sl.style.color = /Red/.test(ph.status) || ph.status.startsWith('Interception') ? '#e05555' : /Blue/.test(ph.status) ? '#6fb6f0' : '#9a9a9a';
+  sl.style.color = /Red/.test(ph.status) || ph.status.startsWith('Interception') ? '#e05555' : /White/.test(ph.status) ? '#ffffff' : '#9a9a9a';
   CX.forEach((_,k)=>{ const on=k===ph.box; $id('bx'+k).setAttribute('stroke', on ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.35)');
     $id('bx'+k).setAttribute('stroke-width', on ? '1.8' : '1.2'); $id('bl'+k).classList.toggle('active', on); });
 }
@@ -1322,7 +1322,7 @@ function sayText(i){
     .replace(/\b1-2\b/g, 'one two').replace(/(\d)\s*[×x]\s*(\d)/g, '$1 by $2').replace(/\s*×\s*/g, ' by ')
     .replace(/\byds\b/g, 'yards').replace(/\byd\b/g, 'yard').replace(/(\d)\s*m\b/g, '$1 metres').replace(/\bGKs\b/g, 'keepers').replace(/\bGK\b/g, 'keeper')
     .replace(/\s*—\s*/g, ', ').replace(/\s*→\s*/g, ', then ').replace(/#(\d)/g, 'number $1').replace(/\s*&\s*/g, ' and ').replace(/\be\.g\./g, 'for example')
-    .replace(/\b([RBY])(\d)\b/g, (m,c,n)=>({ R:'Red ', B:'Blue ', Y:'Yellow ' })[c]+n).replace(/(\d)\s*–\s*(\d)/g, '$1 to $2')
+    .replace(/\b([RWY])(\d)\b/g, (m,c,n)=>({ R:'Red ', W:'White ', Y:'Yellow ' })[c]+n).replace(/(\d)\s*–\s*(\d)/g, '$1 to $2')
     .replace(/\b(\d)-(\d)-(\d)(?:-(\d))?\b/g, (m,...d)=>d.slice(0,4).filter(x=>x!=null && x!=='').join(' ')).replace(/\b1-2s\b/g, 'one twos')
     .replace(/\s\+\s/g, ' plus ').replace(/\bvs\b\.?/g, 'versus').replace(/([a-z])\/([a-z])/gi, '$1 or $2')
     .replace(/\bDEF\b/g, 'defender').replace(/\bMID\b/g, 'midfielder').replace(/\b[A-Z]{3,}\b/g, w=>w.toLowerCase())
